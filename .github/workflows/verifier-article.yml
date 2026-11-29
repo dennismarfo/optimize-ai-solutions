@@ -7,6 +7,9 @@ on:
       - "scripts/**"
       - "docs/seo/**"
 
+permissions:
+  contents: read
+
 jobs:
   verifier-article:
     name: verifier-article
@@ -29,19 +32,27 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
+          set -euo pipefail
           # Seuls les .md directement sous src/content/blog encore présents dans HEAD
-          fichiers=$(git diff --name-only --diff-filter=d "origin/${BASE_REF}...HEAD" | grep -E '^src/content/blog/[^/]+\.md$' || true)
-          if [ -z "$fichiers" ]; then
-            echo "Aucun article modifié, rien à vérifier."
-            exit 0
-          fi
+          # Le diff tourne seul : un échec (ex. base introuvable) arrête l'étape.
+          git -c core.quotepath=false diff --name-only -z --diff-filter=d "origin/${BASE_REF}...HEAD" > /tmp/fichiers-modifies.bin
+          nb=0
           statut=0
-          for f in $fichiers; do
-            if [ -f "$f" ]; then
+          while IFS= read -r -d '' f; do
+            if [[ "$f" =~ ^src/content/blog/[^/]+\.md$ ]]; then
+              if [ ! -f "$f" ]; then
+                echo "Fichier listé mais introuvable : $f" >&2
+                statut=1
+                continue
+              fi
+              nb=$((nb + 1))
               echo "Vérification de $f"
               node scripts/verifier-article.mjs "$f" || statut=1
             fi
-          done
-          exit $statut
+          done < /tmp/fichiers-modifies.bin
+          if [ "$nb" -eq 0 ] && [ "$statut" -eq 0 ]; then
+            echo "Aucun article modifié, rien à vérifier."
+          fi
+          exit "$statut"
 
       - run: npm run build
