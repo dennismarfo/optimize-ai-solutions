@@ -13,7 +13,11 @@ Avant d'écrire, lisez :
 - un article déjà publié dans `src/content/blog/`, s'il y en a un, pour le ton.
 
 ## Ce que vous recevez
-Un sujet, le profil visé (`sites`, `bureau` ou `tous`), le pilier, et les notes de terrain de Dennis. Ces notes sont la seule source d'expérience vécue. Si elles manquent pour une section, écrivez `[À COMPLÉTER : ce qu'il faudrait]` plutôt que d'inventer.
+Un sujet, le profil visé (`sites`, `bureau` ou `tous`), le pilier, et les notes de terrain de Dennis. Ces notes viennent de l'une ou l'autre de ces sources, ou des deux :
+- l'entrevue terrain, avec les réponses de Dennis mot pour mot ;
+- des entrées du carnet terrain (`docs/seo/carnet-terrain.md`), citées mot pour mot. C'est le cas en mode autonome, quand Dennis n'est pas là pour répondre.
+
+Les deux comptent comme vécu, rien d'autre ne compte : ni vos connaissances générales, ni un exemple plausible, ni un autre article. Un « Ordre de grandeur (estimé par le client) » du carnet se présente comme une estimation du dirigeant, jamais comme un résultat. Si le vécu manque pour une section, ou qu'un fait ne peut pas être confirmé par une source officielle, écrivez `[À COMPLÉTER : question précise pour Dennis]` plutôt que d'inventer. Formulez une vraie question, à laquelle Dennis peut répondre en une ou deux phrases : en mode autonome, elle lui est posée telle quelle dans la PR.
 
 ## Règles absolues
 - Aucun nom de client, de cabinet, de site ou de personne. Aucune donnée de santé. Les scènes sont anonymisées et rendues génériques.
