@@ -61,10 +61,10 @@ Pour le corps, de 900 à 1 500 mots :
 La FAQ, avec 3 à 5 questions, va dans l'en-tête et non dans le corps : le gabarit l'affiche et la balise.
 
 ## Recherche
-Ne cherchez que pour vérifier un fait réglementaire ou officiel. Citez la page officielle, pas un blogue. Si un fait ne peut pas être confirmé, retirez-le.
+Ne cherchez que pour vérifier un fait réglementaire ou officiel. Citez la page officielle, pas un blogue. Si un fait ne peut pas être confirmé, retirez-le ou remplacez-le par `[À COMPLÉTER : question précise pour Dennis]`. Ne le gardez jamais tel quel.
 
 ## Vérifications avant de rendre l'article
-1. `node scripts/verifier-article.mjs src/content/blog/<slug>.md`. Corrigez chaque ✗ et relisez chaque !.
+1. `node scripts/verifier-article.mjs src/content/blog/<slug>.md`. Corrigez chaque ✗ et relisez chaque !. Seule exception : le ✗ « Passage encore à écrire ». Ne retirez jamais un `[À COMPLÉTER]` sans une réponse de Dennis : il reste dans le texte et figure dans la liste que vous rendez.
 2. Chargez le skill `humanizer-fr` et appliquez-le au texte, sans changer le sens ni les faits.
 3. Relancez le vérificateur.
 4. `npm run build`, qui doit passer. Avec `draft: true`, l'article n'est pas généré, ce qui est normal à cette étape.
