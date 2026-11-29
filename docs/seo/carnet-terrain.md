@@ -18,9 +18,9 @@ Les commandes `carnet-dispo`, `carnet-marquer` et `carnet-libres` de `scripts/ag
 ## Entrées
 
 ### 2026-10-30 · bureau · suivi des dossiers en saison des impôts
-- Constat : en mars, un comptable indépendant voit quatre ou cinq clients par jour et en finalise deux ou trois. Il garde une trentaine de dossiers en suspens, presque terminés, en attente d'une réponse du client, avec des documents qui arrivent au compte-gouttes par courriel. À chaque relance, il doit se rappeler où il en était.
+- Constat : en mars, un comptable indépendant voit quatre ou cinq clients par jour et en finalise deux ou trois. Il garde une trentaine de dossiers en suspens, presque terminés, en attente d'une réponse du client, avec des documents qui arrivent au compte-gouttes par courriel. À chaque relance, il doit se rappeler où il en était. Il a lui-même conclu que prévoir dès le départ la liste complète des documents de chaque client est impossible, car elle varie trop, mais qu'une relance automatique prend toute sa valeur quand le dossier est presque fini et qu'il sait exactement ce qui manque.
 - Phrase entendue : « Le suivi de ça, c'est lourd. »
-- Ce qu'on a recommandé : prévoir dès le départ la liste complète des documents est impossible, elle varie trop. Une relance automatique prend toute sa valeur quand le dossier est presque fini et qu'on sait exactement ce qui manque.
+- Ce qu'on a recommandé :
 - Ordre de grandeur (estimé par le client) :
 - Utilisée dans : cartographier-administratif-pme
 

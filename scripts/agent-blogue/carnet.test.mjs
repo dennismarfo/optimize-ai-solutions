@@ -94,3 +94,28 @@ test('le vrai carnet se lit', () => {
     assert.match(e.texte, /^- Constat : \S/m, e.titre);
   }
 });
+
+const sansUtilisee = (theme) => `### 2026-11-29 · bureau · ${theme}
+- Constat : un constat.
+- Phrase entendue :
+`;
+
+test('marquerUtilisee ajoute la ligne Utilisée dans si elle manque', () => {
+  const t = marquerUtilisee(carnet(sansUtilisee('a'), entree({ theme: 'b' })), '2026-11-29 · bureau · a', 's1');
+  const [a, b] = lireCarnet(t);
+  assert.deepEqual(a.utiliseeDans, ['s1']);
+  assert.deepEqual(b.utiliseeDans, []);
+  assert.match(t, /- Phrase entendue :\n- Utilisée dans : s1\n/);
+});
+
+test('marquerUtilisee ajoute la ligne avant les lignes vides qui suivent l\'entrée', () => {
+  const t = marquerUtilisee(carnet(`${sansUtilisee('a')}\n\n`, entree({ theme: 'b' })), '2026-11-29 · bureau · a', 's1');
+  assert.match(t, /- Phrase entendue :\n- Utilisée dans : s1\n\n/);
+  assert.deepEqual(lireCarnet(t).map((e) => e.utiliseeDans), [['s1'], []]);
+});
+
+test('marquerUtilisee ajoute la ligne à la dernière entrée du fichier', () => {
+  const t = marquerUtilisee(carnet(entree({ theme: 'b' }), sansUtilisee('a').trimEnd()), '2026-11-29 · bureau · a', 's1');
+  assert.deepEqual(lireCarnet(t).map((e) => e.utiliseeDans), [[], ['s1']]);
+  assert.ok(t.trimEnd().endsWith('- Utilisée dans : s1'));
+});
