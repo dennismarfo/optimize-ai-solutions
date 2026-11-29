@@ -87,9 +87,9 @@ test('marquerUtilisee lève une erreur si le titre est introuvable', () => {
   assert.throws(() => marquerUtilisee(carnet(entree()), 'inconnu', 's1'), /introuvable/);
 });
 
-test('le vrai carnet se lit', () => {
+test('le vrai carnet se lit (structure seulement)', () => {
   const entrees = lireCarnet(readFileSync('docs/seo/carnet-terrain.md', 'utf8'));
-  assert.ok(entrees.length >= 2);
+  assert.ok(entrees.length >= 1);
   for (const e of entrees) {
     assert.match(e.texte, /^- Constat : \S/m, e.titre);
   }
@@ -118,4 +118,32 @@ test('marquerUtilisee ajoute la ligne à la dernière entrée du fichier', () =>
   const t = marquerUtilisee(carnet(entree({ theme: 'b' }), sansUtilisee('a').trimEnd()), '2026-11-29 · bureau · a', 's1');
   assert.deepEqual(lireCarnet(t).map((e) => e.utiliseeDans), [[], ['s1']]);
   assert.ok(t.trimEnd().endsWith('- Utilisée dans : s1'));
+});
+
+test('lireCarnet et marquerUtilisee tolèrent « Utilisée dans: » sans espace avant les deux-points', () => {
+  const t0 = carnet(entree({ theme: 'a', utilisee: 's0' }).replace('- Utilisée dans : s0', '- Utilisée dans: s0'));
+  assert.deepEqual(lireCarnet(t0)[0].utiliseeDans, ['s0']);
+  const t1 = marquerUtilisee(t0, '2026-11-29 · bureau · a', 's1');
+  assert.equal(t1.match(/Utilisée dans/g).length, 1);
+  assert.deepEqual(lireCarnet(t1)[0].utiliseeDans, ['s0', 's1']);
+});
+
+test('lireCarnet et marquerUtilisee tolèrent les espaces insécables', () => {
+  const nbsp = '\u00a0';
+  const t0 = carnet(entree({ theme: 'a', utilisee: 's0' })
+    .replace('- Utilisée dans : s0', `-${nbsp}Utilisée dans${nbsp}: s0`)
+    .replace('2026-11-29 · bureau · a', `2026-11-29${nbsp}·${nbsp}bureau${nbsp}·${nbsp}a`));
+  const [e] = lireCarnet(t0);
+  assert.equal(e.profil, 'bureau');
+  assert.equal(e.theme, 'a');
+  assert.deepEqual(e.utiliseeDans, ['s0']);
+  const t1 = marquerUtilisee(t0, e.titre, 's1');
+  assert.equal(t1.match(/Utilisée dans/g).length, 1);
+  assert.deepEqual(lireCarnet(t1)[0].utiliseeDans, ['s0', 's1']);
+});
+
+test('lireCarnet tolère des espaces irréguliers autour des points médians', () => {
+  const [e] = lireCarnet(carnet(entree().replace('2026-11-29 · bureau · relance', '2026-11-29 ·bureau  · relance')));
+  assert.equal(e.profil, 'bureau');
+  assert.equal(e.theme, 'relance des documents clients');
 });

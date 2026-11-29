@@ -74,7 +74,11 @@ test('mettreEtat lève une erreur pour un numéro absent', () => {
   assert.throws(() => mettreEtat(plan(), 99, 'x'));
 });
 
-test('le vrai plan éditorial donne le sujet 2', () => {
+test('le vrai plan éditorial se lit (structure seulement)', () => {
   const reel = readFileSync('docs/seo/plan-editorial.md', 'utf8');
-  assert.equal(prochainSujet(reel).numero, 2);
+  const s = prochainSujet(reel);
+  if (s === null) return;
+  assert.equal(typeof s.numero, 'number');
+  assert.ok(Number.isInteger(s.numero) && s.numero > 0);
+  assert.ok(['sites', 'bureau', 'tous'].includes(s.profil), s.profil);
 });

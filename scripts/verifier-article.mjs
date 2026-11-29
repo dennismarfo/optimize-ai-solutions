@@ -37,7 +37,7 @@ chercher(/\b(workflows?|agents? (?:IA|d'IA)|LLMs?|prompts?|chatbots?)\b/gi, 'Jar
 chercher(/remplac\w*\s+(?:un|une|vos|votre|des|les)?\s*(?:employ|adjoint|personne|poste|humain)\w*/gi, "Ne jamais présenter l'IA comme un remplacement");
 chercher(/\b(?:tu|toi|ton|ta|tes|t'as)\b/gi, 'Tutoiement : le site vouvoie');
 chercher(/Diagnostic[^.\n]{0,80}\d[\d\s]*\s?\$|\d[\d\s]*\s?\$[^.\n]{0,80}Diagnostic/gi, 'Le prix du Diagnostic ne doit pas apparaître');
-chercher(/\[À (?:ÉCRIRE|COMPLÉTER)[^\]]*\]/g, 'Passage encore à écrire');
+chercher(/\[[ÀA] (?:[ÉE]CRIRE|COMPL[ÉE]TER)[^\]]*\]/giu, 'Passage encore à écrire');
 
 // Points à confirmer à la main.
 chercher(/\b(?:M\.|Mme|Madame|Monsieur)\s+[A-ZÉ]\w+/g, 'Nom de personne ? (aucun nom permis)', avertissements);

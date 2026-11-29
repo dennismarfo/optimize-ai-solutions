@@ -19,3 +19,19 @@ test('questionsRestantes retourne [] pour l\'article publié', () => {
   const md = readFileSync('src/content/blog/cartographier-administratif-pme.md', 'utf8');
   assert.deepEqual(questionsRestantes(md), []);
 });
+
+test('questionsRestantes accepte un tiret après le libellé', () => {
+  assert.deepEqual(questionsRestantes('Texte [À ÉCRIRE - détail] fin.'), ['détail']);
+});
+
+test('questionsRestantes garde le texte qui suit le libellé sans deux-points', () => {
+  assert.deepEqual(questionsRestantes('Texte [À COMPLÉTER ?] fin.'), ['?']);
+});
+
+test('questionsRestantes ignore la casse', () => {
+  assert.deepEqual(questionsRestantes('Texte [à compléter : x] fin.'), ['x']);
+});
+
+test('questionsRestantes tolère l\'absence d\'accents', () => {
+  assert.deepEqual(questionsRestantes('Texte [A COMPLETER : y] et [A ECRIRE] fin.'), ['y', 'A ECRIRE']);
+});

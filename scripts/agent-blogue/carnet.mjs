@@ -1,8 +1,9 @@
 // Lecture et mise à jour du carnet terrain (docs/seo/carnet-terrain.md).
 // Une entrée commence par un titre `### AAAA-MM-JJ · <profil> · <thème>`.
 
-const TITRE = /^### (\d{4}-\d{2}-\d{2}) · ([^·]+?) · (.+?)\s*$/;
-const LIGNE_UTILISEE = /^- Utilisée dans :(.*)$/;
+// Motifs tolérants : espaces irréguliers ou insécables (\s les couvre), deux-points collé ou non.
+const TITRE = /^### (\d{4}-\d{2}-\d{2})\s*·\s*([^·]+?)\s*·\s*(.+?)\s*$/u;
+const LIGNE_UTILISEE = /^-\s*Utilisée dans\s*:(.*)$/u;
 
 const slugs = (valeur) => {
   const v = valeur.trim();
