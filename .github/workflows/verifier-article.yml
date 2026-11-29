@@ -1,0 +1,47 @@
+name: Vérifier l'article
+
+on:
+  pull_request:
+    paths:
+      - "src/content/blog/**"
+      - "scripts/**"
+      - "docs/seo/**"
+
+jobs:
+  verifier-article:
+    name: verifier-article
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: Vérifier les articles modifiés
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          # Seuls les .md directement sous src/content/blog encore présents dans HEAD
+          fichiers=$(git diff --name-only --diff-filter=d "origin/${BASE_REF}...HEAD" | grep -E '^src/content/blog/[^/]+\.md$' || true)
+          if [ -z "$fichiers" ]; then
+            echo "Aucun article modifié, rien à vérifier."
+            exit 0
+          fi
+          statut=0
+          for f in $fichiers; do
+            if [ -f "$f" ]; then
+              echo "Vérification de $f"
+              node scripts/verifier-article.mjs "$f" || statut=1
+            fi
+          done
+          exit $statut
+
+      - run: npm run build
