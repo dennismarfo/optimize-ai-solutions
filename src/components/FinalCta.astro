@@ -1,5 +1,5 @@
 ---
-import { CALENDLY } from '../config';
+import { RESERVATION } from '../config';
 interface Props { titre?: string; texte?: string; num?: string; }
 const {
   titre = "Regardons ensemble ce que l'administratif vous prend.",
@@ -13,7 +13,7 @@ const {
     <h2 class="h1" id="appel-titre">{titre}</h2>
     <p>{texte}</p>
     <div class="actions">
-      <a class="btn btn-clair" href={CALENDLY} target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
+      <a class="btn btn-clair" href={RESERVATION} target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
       <a class="lien" href="/auto-diagnostic">Ou mesurez-vous d'abord en 2 minutes</a>
     </div>
     <p class="signature">Vous avez bâti votre entreprise pour faire votre métier. Pas pour en porter la paperasse le vendredi soir.</p>

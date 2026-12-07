@@ -4,7 +4,7 @@ import Entete from '../components/Entete.astro';
 import Section from '../components/Section.astro';
 import VideoProcess from '../components/VideoProcess.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { CALENDLY } from '../config';
+import { RESERVATION } from '../config';
 import { CHAPITRES, VIDEO, videoJsonld } from '../data/video-process';
 const jsonld = videoJsonld(Astro.site!, true);
 const lien = (chemin: string) => new URL(chemin, Astro.site).href;
@@ -27,7 +27,7 @@ const lien = (chemin: string) => new URL(chemin, Astro.site).href;
   >
     <VideoProcess resume={false} />
     <div class="actions">
-      <a href={CALENDLY} class="btn btn-primary" target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
+      <a href={RESERVATION} class="btn btn-primary" target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
       <a href="/diagnostic-presence" class="btn btn-secondary">Voir le Diagnostic Présence</a>
     </div>
   </Entete>

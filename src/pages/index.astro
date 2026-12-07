@@ -11,7 +11,7 @@ import Calculateur from '../components/Calculateur.astro';
 import Rapport from '../components/Rapport.astro';
 import Zones from '../components/Zones.astro';
 import FinalCta from '../components/FinalCta.astro';
-import { CALENDLY } from '../config';
+import { RESERVATION } from '../config';
 import { videoJsonld } from '../data/video-process';
 
 const jsonldVideo = videoJsonld(Astro.site!);
@@ -52,7 +52,7 @@ const jsonldFaq = {
         <p class="lead">Pour les dirigeants de PME, de réseaux et de bureaux professionnels dont l'administratif repose encore sur eux. On écrit vos processus, on corrige ce qui doit l'être, puis on automatise seulement ce qui en vaut la peine. Avec les outils que vous avez déjà.</p>
         <p class="sans-ia">Pas d'IA là où elle n'est pas nécessaire.</p>
         <div class="actions">
-          <a class="btn btn-primary" href={CALENDLY} target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
+          <a class="btn btn-primary" href={RESERVATION} target="_blank" rel="noopener">Réserver un appel découverte <span class="fl" aria-hidden="true">→</span></a>
           <a class="btn btn-secondary" href="#calculateur">Calculer mon temps récupérable</a>
         </div>
         <p class="preuve">Remboursé si le Diagnostic ne trouve pas 5 h par semaine. <a href="/solutions/maya">Vous cherchez Maya, la réception vocale ?</a></p>
@@ -146,7 +146,7 @@ const jsonldFaq = {
         <li><b>Places</b><span>2 Diagnostics par mois au maximum</span></li>
       </ul>
       <div class="actions mt-6">
-        <a class="btn btn-primary" href={CALENDLY} target="_blank" rel="noopener">Réserver un appel découverte</a>
+        <a class="btn btn-primary" href={RESERVATION} target="_blank" rel="noopener">Réserver un appel découverte</a>
         <a class="lien" href="/diagnostic-presence">Le Diagnostic en détail</a>
       </div>
     </Rapport>

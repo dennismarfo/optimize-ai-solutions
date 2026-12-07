@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Entete from '../components/Entete.astro';
-import { CALENDLY } from '../config';
+import { RESERVATION } from '../config';
 ---
 <Base
   title="Auto-diagnostic : combien d'heures l'administratif vous prend-il ?"
@@ -58,7 +58,7 @@ import { CALENDLY } from '../config';
     </div></div>
   </section>
 
-  <script is:inline define:vars={{ CALENDLY }}>
+  <script is:inline define:vars={{ RESERVATION }}>
     const ids = ['q1','q2','q3','q4','q5','q6'];
     const $ = (id) => document.getElementById(id);
     const fmt = (n) => n.toLocaleString('fr-CA', { maximumFractionDigits: 1 });
@@ -78,7 +78,7 @@ import { CALENDLY } from '../config';
       ids.forEach((id) => { const el = $(id); el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min)) * 100 + '%'); });
       if (h >= 5) {
         $('r-verdict').textContent = 'Vous êtes au-dessus du seuil. Un Diagnostic Présence a de bonnes chances de vous rendre du temps.';
-        $('r-cta').innerHTML = `<a class="btn btn-primary" href="${CALENDLY}" target="_blank" rel="noopener">Réserver un appel découverte</a>`;
+        $('r-cta').innerHTML = `<a class="btn btn-primary" href="${RESERVATION}" target="_blank" rel="noopener">Réserver un appel découverte</a>`;
       } else {
         $('r-verdict').textContent = "Sous le seuil de 5 h, un audit complet n'est sans doute pas rentable pour vous aujourd'hui.";
         $('r-cta').innerHTML = '<a class="lien" href="/blog">Lire nos conseils pour gagner du temps vous-même</a>';

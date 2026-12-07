@@ -27,7 +27,7 @@ Le travail réel se passe dans les outils existants du client (Outlook, OneDrive
 ## Capabilities and Constraints
 
 - Site Astro statique déployé sur Vercel (projet optimize-ai-solutions), dépôt dennismarfo/optimize-ai-solutions.
-- Conversion principale : réserver un appel découverte (Calendly). Conversions secondaires : l'auto-diagnostic interactif (calcul local, rien n'est envoyé) et, pour Maya, le mini-test offert.
+- Conversion principale : réserver un appel découverte (Cal.com, via rdv.optiai-solutions.com). Conversions secondaires : l'auto-diagnostic interactif (calcul local, rien n'est envoyé) et, pour Maya, le mini-test offert.
 - La démo vocale de Maya (formulaire relié au webhook n8n optiai-demo-rappel) et le calculateur /chrono doivent continuer de fonctionner tels quels.
 - Prix du Diagnostic Présence non affiché sur le site (donné en appel). Garantie publiable : remboursé s'il ne trouve pas au moins 5 h par semaine récupérables.
 - Capacité réelle : 2 Diagnostics par mois.

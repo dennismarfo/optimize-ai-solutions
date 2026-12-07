@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Section from '../../components/Section.astro';
 import Methode from '../../components/Methode.astro';
 import MayaDemo from '../../components/MayaDemo.astro';
-import { CALENDLY } from '../../config';
+import { RESERVATION } from '../../config';
 const faq = [
   ['Ça va remplacer mon adjointe ?', "Non. Maya rattrape ce qui tombe le soir, la fin de semaine et en pointe de saison, pendant que votre équipe fait le métier. Si votre plan est de couper un poste, on n'est pas les bons."],
   ['Mes clients veulent parler à un humain.', "Ils veulent surtout qu'on leur réponde. Entre un rappel dans les 5 minutes et une boîte vocale, votre client a déjà choisi. Ce qui est complexe ou urgent est transféré à un humain : le vôtre."],
@@ -68,7 +68,7 @@ const faq = [
       <h2 class="h1" id="reserver-titre">Regardons ce que votre circuit laisse passer.</h2>
       <p>30 minutes. On chronomètre vos canaux et deux de vos concurrents, en client mystère. Vous repartez avec vos chiffres, qu'on travaille ensemble ou non. Quelques mini-tests par mois : ils sont faits à la main, un par un.</p>
       <div class="actions">
-        <a class="btn btn-clair" href={CALENDLY} target="_blank" rel="noopener">Réserver mon mini-test offert <span class="fl" aria-hidden="true">→</span></a>
+        <a class="btn btn-clair" href={RESERVATION} target="_blank" rel="noopener">Réserver mon mini-test offert <span class="fl" aria-hidden="true">→</span></a>
         <a class="lien" href="/diagnostic-presence">Votre enjeu est plutôt administratif ? Voir le Diagnostic Présence</a>
       </div>
       <p class="signature">Vous avez monté votre entreprise pour faire le métier. Pas pour courir après les rappels, les soumissions et les paiements.</p>
