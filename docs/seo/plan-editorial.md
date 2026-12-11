@@ -37,7 +37,7 @@ Chaque sujet ci-dessous renvoie à son pilier.
 | # | Sujet (question réelle) | Profil | Pilier | État |
 |---|---|---|---|---|
 | 1 | Cartographier l'administratif d'une PME : par où commencer ? | tous | A | publié 2026-10-30 (/blog/cartographier-administratif-pme) |
-| 2 | Comment relancer les documents des clients sans y passer ses soirées ? | bureau | B | à écrire |
+| 2 | Comment relancer les documents des clients sans y passer ses soirées ? | bureau | B | publié 2026-12-10 (/blog/relancer-documents-clients) |
 | 3 | Comment arrêter de répondre aux mêmes questions RH de vos gestionnaires ? | sites | A | à écrire |
 | 4 | Organiser son cabinet avant d'embaucher ses premiers employés | bureau | B | à écrire |
 | 5 | Loi 25 : quelles données d'employés pouvez-vous mettre dans un outil d'IA ? | sites | A | à écrire |

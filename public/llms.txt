@@ -41,6 +41,7 @@ Nom légal : Solutions d'automatisation OptiAI. Marque : OptiAI. Fondateur : Den
 
 - [Blogue](https://www.optiai-solutions.com/blog) : l'administratif des PME, sans jargon.
 - [Cartographier l'administratif d'une PME : par où commencer ?](https://www.optiai-solutions.com/blog/cartographier-administratif-pme) : noter une semaine réelle, écouter ceux qui font le travail, noter chaque irritant sur 30 et classer les données selon la Loi 25, puis corriger avant d'automatiser.
+- [Relancer les documents des clients sans y passer ses soirées](https://www.optiai-solutions.com/blog/relancer-documents-clients) : tenir pour chaque dossier la liste précise de ce qui manque, envoyer des relances courtes avec un lien de dépôt sécurisé (jamais le NAS par courriel), puis automatiser les relances seulement quand cette liste est connue.
 
 ## Contact
 
