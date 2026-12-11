@@ -16,10 +16,11 @@ faq:
     r: "Pas pour commencer. Un tableau partagé avec une ligne par dossier, la liste de ce qui manque et la date de chaque relance suffit dans un petit cabinet. Vous saurez ensuite si un logiciel vaut la dépense."
 ---
 
-Avril, en pleine saison des impôts. Un comptable indépendant a toujours une trentaine de dossiers presque terminés, bloqués par une question ou une pièce manquante. Il écrit chaque relance lui-même, par courriel. Les réponses arrivent au compte-gouttes : un document aujourd'hui, deux demain, puis un quatrième qui remplace le premier.
+Mars, en pleine saison des impôts. Un comptable indépendant rencontre quatre ou cinq clients par jour et termine autant de déclarations. Une trentaine attendent : elles sont presque finies et vérifiées, mais il manque la réponse à un courriel de deux questions. Il écrit chaque relance lui-même. Les réponses arrivent au compte-gouttes, un document aujourd'hui, deux demain, puis un quatrième qui remplace le premier. Ses mots : « le suivi de ça, c'est lourd ».
+
 ## Pourquoi les relances prennent-elles autant de temps ?
 
-Écrire le courriel va vite. Ce qui prend du temps, c'est que chaque relance oblige à rouvrir le dossier pour se rappeler où on en était : ce qui manquait, ce qui est arrivé depuis, et si la vérification était faite. Les pièces arrivent en morceaux, parfois en double ou corrigées, et toujours dans la boîte de courriel plutôt qu'au dossier. Multiplié par une trentaine de dossiers ouverts, c'est ce travail de reprise qui remplit les soirées.
+Écrire le courriel va vite. Ce qui prend du temps, c'est tout ce qui vient avec chaque relance. Le comptable le résume ainsi : « Rappeler le client, me rappeler où est-ce que j'étais rendu dans le dossier, me rappeler c'était quoi qui manquait, est-ce que j'ai bien fait ma vérification. » Les pièces arrivent en morceaux, parfois en double ou corrigées, et toujours dans la boîte de courriel plutôt qu'au dossier. Pour savoir ce qui est nouveau, il faut relire cinq courriels du même client. Multiplié par une trentaine de dossiers ouverts, c'est ce travail de reprise qui remplit les soirées.
 
 S'y ajoute un problème d'outil. Beaucoup de plateformes d'impôt affichent un statut comme « en attente », sans dire ce que le dossier attend. Le comptable de l'exemple exportait donc sa plateforme tous les jours ou tous les deux jours pour tenir un fichier Excel à côté, parce que la plateforme ne permettait ni de commenter ni de mettre des priorités.
 
@@ -37,6 +38,8 @@ La liste précise de ce qui manque, écrite au moment où vous la connaissez, av
 | Relances | La date de chaque relance |
 | Reçu | Ce qui est arrivé, et si une pièce en remplace une autre |
 | Prochaine action | Relancer, appeler ou vérifier |
+
+Cette liste commence dès l'appel d'accueil. Beaucoup de cabinets envoient à tous leurs clients la même liste générique de documents, en leur demandant de se rappeler ce qui s'applique à eux. Une liste adaptée à ce qui s'est dit pendant l'appel évite une bonne partie des allers-retours, et ce qui manque à la fin devient plus facile à repérer.
 
 Le jour où une pièce arrive, on la coche et on note si elle remplace une version précédente. Le dossier se lit alors d'un coup d'œil, par vous ou par la personne que vous embaucherez. C'est le même principe que dans notre article sur la [cartographie de l'administratif](/blog/cartographier-administratif-pme) : on écrit ce qui se passe vraiment avant de changer d'outil.
 
@@ -63,7 +66,7 @@ Gardez ce modèle dans votre logiciel de courriel. Vous n'avez plus qu'à copier
 
 Celui que le client utilisera vraiment, et qui protège ses renseignements. Un portail sécurisé ne sert à rien si personne ne s'y connecte. Mettez le lien de dépôt directement dans chaque relance : le client agit depuis le message qu'il est en train de lire, sans chercher une notification tombée dans les indésirables.
 
-C'est ce que vivait le comptable. Officiellement, ses clients déposent leurs documents dans un portail. En pratique, ils répondent à son courriel, pièces jointes comprises, numéro d'assurance sociale inclus. Pour eux, c'est plus simple.
+C'est ce que vivait le comptable. Officiellement, ses clients déposent leurs documents dans un portail. En pratique, ils ne s'y connectent pas, la notification est allée dans les indésirables, et il finit par leur écrire par courriel. Ils répondent alors au courriel, pièces jointes comprises, numéro d'assurance sociale inclus. « Même ma sécurité ne sert à rien », dit-il.
 
 Or au Québec, le cabinet répond des renseignements personnels qu'il détient, en vertu de la [loi sur la protection des renseignements personnels dans le secteur privé](https://www.legisquebec.gouv.qc.ca/fr/document/lc/P-39.1). Un NAS ou un feuillet fiscal fait partie des renseignements les plus sensibles : ils ne devraient pas dormir dans une boîte de courriel, et ils ne vont jamais dans un outil d'IA. Notre [méthode](/methode) les classe en zone rouge. La [Commission d'accès à l'information](https://www.cai.gouv.qc.ca) publie des guides pour aider les entreprises à respecter ces obligations.
 
@@ -71,14 +74,15 @@ Or au Québec, le cabinet répond des renseignements personnels qu'il détient, 
 
 Quand la liste de ce qui manque est connue. Prévoir dès l'ouverture la liste complète des documents de chaque client est trop variable : personne ne la connaît vraiment à l'avance. En fin de dossier, par contre, la demande est précise et répétitive. C'est le bon endroit pour une relance automatique.
 
-Le comptable est arrivé lui-même à cette conclusion. Une liste complète dès le départ changeait trop d'un client à l'autre pour être utile. Ce qui l'aidait vraiment, c'était une relance automatique pour les dossiers presque finis, à partir de la liste déjà écrite dans son tableau.
+Ce que le comptable demandait allait dans ce sens : un suivi automatique aux deux jours pour les dossiers en attente, et que chaque courriel reçu soit rattaché au bon dossier, ses pièces déposées dans un dossier « nouveaux documents à traiter ». Il voulait savoir d'un coup d'œil ce qui venait d'arriver, sans repasser à travers les courriels. L'appel d'accueil, lui, il tient à le garder humain, et à former ses employés à le faire.
 
 Concrètement, une fois le tableau tenu, une automatisation simple peut :
 
 1. Repérer les dossiers dont la dernière demande date de plusieurs jours.
-2. Envoyer la relance avec la liste exacte de ce qui manque et le lien de dépôt.
-3. Noter la date de la relance dans le tableau.
-4. Vous signaler les dossiers qui en sont à la dernière relance, pour que vous appeliez.
+2. Rattacher les pièces reçues par courriel au bon dossier et les mettre de côté pour vérification.
+3. Envoyer la relance avec la liste exacte de ce qui manque et le lien de dépôt.
+4. Noter la date de la relance dans le tableau.
+5. Vous signaler les dossiers qui en sont à la dernière relance, pour que vous appeliez.
 
 Elle se branche sur ce que vous avez déjà, souvent Microsoft 365 ou Google Workspace et un fichier Excel. La vérification du dossier reste votre travail : l'automatisation ne fait que les relances que vous écriviez à la main.
 
