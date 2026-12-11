@@ -22,7 +22,7 @@ Mars, en pleine saison des impôts. Un comptable indépendant rencontre quatre o
 
 Écrire le courriel va vite. Ce qui prend du temps, c'est tout ce qui vient avec chaque relance. Le comptable le résume ainsi : « Rappeler le client, me rappeler où est-ce que j'étais rendu dans le dossier, me rappeler c'était quoi qui manquait, est-ce que j'ai bien fait ma vérification. » Les pièces arrivent en morceaux, parfois en double ou corrigées, et toujours dans la boîte de courriel plutôt qu'au dossier. Pour savoir ce qui est nouveau, il faut relire cinq courriels du même client. Multiplié par une trentaine de dossiers ouverts, c'est ce travail de reprise qui remplit les soirées.
 
-S'y ajoute un problème d'outil. Beaucoup de plateformes d'impôt affichent un statut comme « en attente », sans dire ce que le dossier attend. Le comptable de l'exemple exportait donc sa plateforme tous les jours ou tous les deux jours pour tenir un fichier Excel à côté, parce que la plateforme ne permettait ni de commenter ni de mettre des priorités.
+S'y ajoute un problème d'outil. La plateforme d'impôt du comptable n'offre que des statuts comme « en attente » ou « à réviser », sans dire ce que le dossier attend, et sans priorité. Il exporte donc les statuts dans un fichier Excel, auquel il ajoute trois colonnes : documents manquants, commentaires, priorité. C'est ce fichier qui sert de référence à l'équipe.
 
 Ce fichier montre une information dont le bureau a besoin et que l'outil ne garde pas : la raison de l'attente.
 
@@ -72,19 +72,20 @@ Or au Québec, le cabinet répond des renseignements personnels qu'il détient, 
 
 ## Quand faut-il automatiser les relances ?
 
-Quand la liste de ce qui manque est connue. Prévoir dès l'ouverture la liste complète des documents de chaque client est trop variable : personne ne la connaît vraiment à l'avance. En fin de dossier, par contre, la demande est précise et répétitive. C'est le bon endroit pour une relance automatique.
+Quand la liste de ce qui manque est connue. Prévoir dès l'ouverture la liste complète des documents de chaque client est trop variable : personne ne la connaît vraiment à l'avance. Après le premier échange, par contre, la demande est précise et répétitive. C'est le bon endroit pour une relance automatique, et c'est la limite que le comptable et nous avons fixée pour son projet pilote.
 
-Ce que le comptable demandait allait dans ce sens : un suivi automatique aux deux jours pour les dossiers en attente, et que chaque courriel reçu soit rattaché au bon dossier, ses pièces déposées dans un dossier « nouveaux documents à traiter ». Il voulait savoir d'un coup d'œil ce qui venait d'arriver, sans repasser à travers les courriels. L'appel d'accueil, lui, il tient à le garder humain, et à former ses employés à le faire.
+Ce qu'il demandait : un suivi automatique aux deux jours pour les dossiers en attente, et que chaque courriel reçu soit rattaché au bon dossier, pour savoir d'un coup d'œil ce qui venait d'arriver sans repasser à travers les courriels. L'appel d'accueil, lui, il tient à le garder humain et à former ses employés à le faire.
 
-Concrètement, une fois le tableau tenu, une automatisation simple peut :
+L'automatisation que nous lui avons montrée n'utilise pas d'IA. Elle part d'un courriel de client qui contient des pièces jointes :
 
-1. Repérer les dossiers dont la dernière demande date de plusieurs jours.
-2. Rattacher les pièces reçues par courriel au bon dossier et les mettre de côté pour vérification.
-3. Envoyer la relance avec la liste exacte de ce qui manque et le lien de dépôt.
-4. Noter la date de la relance dans le tableau.
-5. Vous signaler les dossiers qui en sont à la dernière relance, pour que vous appeliez.
+1. Les pièces sont enregistrées dans le dossier du client, sur son espace infonuagique.
+2. Le tableau de suivi est mis à jour avec ce qui vient d'arriver.
+3. Le client reçoit un accusé de réception qui liste ce qui manque encore et lui rappelle d'utiliser le portail sécurisé pour les documents sensibles.
+4. Une relance repart à intervalle fixe, par exemple aux deux jours, jusqu'à ce que tout soit reçu.
 
-Elle se branche sur ce que vous avez déjà, souvent Microsoft 365 ou Google Workspace et un fichier Excel. La vérification du dossier reste votre travail : l'automatisation ne fait que les relances que vous écriviez à la main.
+Une limite est apparue pendant la démonstration : les clients nomment leurs fichiers n'importe comment, avec des chiffres ou des codes d'employeur. On ne peut donc pas classer les pièces d'après leur nom. Elles sont mises de côté, et c'est le comptable qui confirme ce qu'elles contiennent.
+
+L'automatisation se branche sur ce que vous avez déjà, souvent Microsoft 365 ou Google Workspace et un fichier Excel. Commencez petit : ce pilote démarre avec cinq clients. La vérification du dossier reste votre travail ; l'automatisation ne fait que les relances que vous écriviez à la main.
 
 ## En résumé
 
