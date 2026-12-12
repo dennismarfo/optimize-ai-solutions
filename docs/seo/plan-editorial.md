@@ -51,6 +51,8 @@ Chaque sujet ci-dessous renvoie à son pilier.
 | 13 | Documenter ses processus quand tout est dans sa tête | bureau | B | à écrire |
 | 14 | Combien coûte vraiment une adjointe administrative au Québec ? (Guichet-Emplois, déjà sourcé) | sites | A | à écrire |
 
+États : « à écrire », « brouillon », « en revue (PR #n) » pendant que l'agent attend la fusion, « publié AAAA-MM-JJ (/blog/<slug>) ».
+
 Le sujet 14 ne doit jamais laisser entendre qu'on remplace l'adjointe : il sert à chiffrer le temps que le dirigeant fait à sa place.
 
 ## 4. Hors du site : ce que Dennis fait lui-même
